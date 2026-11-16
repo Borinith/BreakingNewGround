@@ -17,10 +17,11 @@ namespace BreakingNewGround.Server.Controllers
     [Route("api/[controller]")]
     public class ImageController : ControllerBase
     {
-        private const long MaxUploadSizeBytes = 15 * 1024 * 1024;
+        private const long MAX_UPLOAD_SIZE_BYTES = 30 * 1024 * 1024;
+
+        private readonly ILogger<ImageController> _logger;
 
         private readonly IImageService _service;
-        private readonly ILogger<ImageController> _logger;
 
         public ImageController(IImageService service, ILogger<ImageController> logger)
         {
@@ -115,8 +116,8 @@ namespace BreakingNewGround.Server.Controllers
 
         [HttpPost]
         [Route("[action]")]
-        [RequestSizeLimit(MaxUploadSizeBytes)]
-        [RequestFormLimits(MultipartBodyLengthLimit = MaxUploadSizeBytes)]
+        [RequestSizeLimit(MAX_UPLOAD_SIZE_BYTES)]
+        [RequestFormLimits(MultipartBodyLengthLimit = MAX_UPLOAD_SIZE_BYTES)]
         public async Task<ActionResult<UploadResultDto>> Upload(
             [FromForm] IFormFile file,
             [FromForm] string[] tags,
@@ -128,9 +129,9 @@ namespace BreakingNewGround.Server.Controllers
                 return BadRequest("File is required");
             }
 
-            if (file.Length > MaxUploadSizeBytes)
+            if (file.Length > MAX_UPLOAD_SIZE_BYTES)
             {
-                return BadRequest($"File exceeds {MaxUploadSizeBytes} bytes");
+                return BadRequest($"File exceeds {MAX_UPLOAD_SIZE_BYTES} bytes");
             }
 
             var isVideo = file.ContentType?.StartsWith("video/", StringComparison.OrdinalIgnoreCase);

@@ -14,8 +14,9 @@ namespace BreakingNewGround.Server.Controllers
     [Route("api/[controller]")]
     public class WeatherForecastController : ControllerBase
     {
-        private readonly IWeatherForecastService _service;
         private readonly ILogger<WeatherForecastController> _logger;
+
+        private readonly IWeatherForecastService _service;
 
         public WeatherForecastController(
             IWeatherForecastService service,

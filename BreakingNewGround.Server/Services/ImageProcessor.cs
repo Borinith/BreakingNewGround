@@ -16,8 +16,8 @@ namespace BreakingNewGround.Server.Services
 {
     public class ImageProcessor : IImageProcessor
     {
-        private const int ThumbnailMaxWidth = 300;
-        private const int JpegQuality = 70;
+        private const int JPEG_QUALITY = 70;
+        private const int THUMBNAIL_MAX_WIDTH = 300;
 
         public async Task<ImageProcessingResult> ProcessAsync(byte[] originalBytes, CancellationToken cancellationToken)
         {
@@ -26,10 +26,10 @@ namespace BreakingNewGround.Server.Services
 
             var (encoder, contentType) = SelectThumbnailEncoder(image.Metadata.DecodedImageFormat);
 
-            int originalWidth = image.Width;
-            int originalHeight = image.Height;
+            var originalWidth = image.Width;
+            var originalHeight = image.Height;
 
-            int targetWidth = originalWidth <= ThumbnailMaxWidth ? originalWidth : ThumbnailMaxWidth;
+            var targetWidth = originalWidth <= THUMBNAIL_MAX_WIDTH ? originalWidth : THUMBNAIL_MAX_WIDTH;
 
             image.Mutate(x => x.Resize(new ResizeOptions
             {
@@ -56,11 +56,11 @@ namespace BreakingNewGround.Server.Services
             {
                 GifFormat => (new GifEncoder(), "image/gif"),
                 PngFormat => (new PngEncoder(), "image/png"),
-                WebpFormat => (new WebpEncoder { Quality = JpegQuality }, "image/webp"),
-                JpegFormat => (new JpegEncoder { Quality = JpegQuality }, "image/jpeg"),
-                BmpFormat => (new JpegEncoder { Quality = JpegQuality }, "image/jpeg"),
-                TiffFormat => (new JpegEncoder { Quality = JpegQuality }, "image/jpeg"),
-                _ => (new JpegEncoder { Quality = JpegQuality }, "image/jpeg")
+                WebpFormat => (new WebpEncoder { Quality = JPEG_QUALITY }, "image/webp"),
+                JpegFormat => (new JpegEncoder { Quality = JPEG_QUALITY }, "image/jpeg"),
+                BmpFormat => (new JpegEncoder { Quality = JPEG_QUALITY }, "image/jpeg"),
+                TiffFormat => (new JpegEncoder { Quality = JPEG_QUALITY }, "image/jpeg"),
+                _ => (new JpegEncoder { Quality = JPEG_QUALITY }, "image/jpeg")
             };
         }
     }
