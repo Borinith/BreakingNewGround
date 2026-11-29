@@ -36,7 +36,7 @@ BreakingNewGround.ServiceDefaults/         Shared OpenTelemetry (AIOps) config
 
 ## How to build & validate
 
-Run from repo root `D:\Cloud Mail.Ru\Projects\BreakingNewGround`.
+Run from repo root `D:/Docs/Projects/BreakingNewGround`.
 
 **Build the server** (always before validating a backend change; references the client build):
 ```
@@ -46,7 +46,7 @@ Expected: `Build succeeded. 0 Warning(s). 0 Error(s).` The shell may print a `do
 
 **Type-check the client** (always after touching client code):
 ```
-npx --prefix "D:/Cloud Mail.Ru/Projects/BreakingNewGround/breakingnewground.client" tsc --noEmit -p "D:/Cloud Mail.Ru/Projects/BreakingNewGround/breakingnewground.client/tsconfig.json"
+npx --prefix "D:/Docs/Projects/BreakingNewGround/breakingnewground.client" tsc --noEmit -p "D:/Docs/Projects/BreakingNewGround/breakingnewground.client/tsconfig.json"
 ```
 Full Angular production build: `npm run build` in `breakingnewground.client` (output → `dist/breakingnewground.client`), which the SPA proxy serves.
 
