@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="BreakingNewGround.AppHost/BreakingNewGround.AppHost.csproj" />
+  <Project Path="BreakingNewGround.AppHost/BreakingNewGround.AppHost.csproj" Id="95fb5c43-edf6-4c25-8ec9-b6dea6b2985a" />
   <Project Path="breakingnewground.client/breakingnewground.client.esproj">
     <Build />
   </Project>
