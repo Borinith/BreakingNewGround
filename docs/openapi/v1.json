@@ -1766,6 +1766,9 @@
             "maxLength": 50,
             "minLength": 0,
             "type": "string"
+          },
+          "shortName": {
+            "type": ["null", "string"]
           }
         }
       },
