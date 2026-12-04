@@ -1981,9 +1981,6 @@
             "type": "string",
             "format": "date-time"
           },
-          "units": {
-            "$ref": "#/components/schemas/WeatherUnits"
-          },
           "current": {
             "$ref": "#/components/schemas/CurrentWeather"
           },
@@ -1992,23 +1989,6 @@
             "items": {
               "$ref": "#/components/schemas/DailyWeather"
             }
-          }
-        }
-      },
-      "WeatherUnits": {
-        "type": "object",
-        "properties": {
-          "temperature": {
-            "type": "string"
-          },
-          "windSpeed": {
-            "type": "string"
-          },
-          "precipitation": {
-            "type": "string"
-          },
-          "pressure": {
-            "type": "string"
           }
         }
       }
