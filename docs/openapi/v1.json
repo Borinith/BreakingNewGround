@@ -1729,7 +1729,7 @@
       },
       "MedicineType": {
         "required": [
-          "name"
+          "id", "name"
         ],
         "type": "object",
         "properties": {
