@@ -1784,7 +1784,10 @@
             "minLength": 0,
             "type": "string"
           },
-		  "shortName": {
+          "shortName": {
+            "type": ["null", "string"]
+          },
+          "abbreviation": {
             "type": ["null", "string"]
           }
         }
