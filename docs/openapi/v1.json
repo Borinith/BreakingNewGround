@@ -1403,6 +1403,13 @@
   },
   "components": {
     "schemas": {
+      "AuditInfoDto": {
+        "type": "object",
+        "properties": {
+          "createdAt": { "type": "string", "format": "date-time" },
+          "createdBy": { "type": "string" }
+        }
+      },
       "ComparisonEnum": {
         "type": "integer"
       },
