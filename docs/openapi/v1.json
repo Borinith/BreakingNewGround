@@ -1692,14 +1692,6 @@
               "string"
             ],
             "format": "int32"
-          },
-          "comment": {
-            "maxLength": 1000,
-            "minLength": 0,
-            "type": [
-              "null",
-              "string"
-            ]
           }
         }
       },
