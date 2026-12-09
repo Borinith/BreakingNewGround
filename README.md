@@ -21,3 +21,5 @@ Anyone who wants a small, self-contained tool to manage medicines and photos wit
 on external services.
 
 This is a personal project — a private, self-hosted tool, not a product or a public service.
+
+New line for testing.
