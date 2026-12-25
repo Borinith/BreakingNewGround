@@ -1762,6 +1762,9 @@
           },
           "shortName": {
             "type": ["null", "string"]
+          },
+		  "shortName2": {
+            "type": ["null", "string"]
           }
         }
       },
@@ -1783,6 +1786,12 @@
             "maxLength": 50,
             "minLength": 0,
             "type": "string"
+          },
+          "shortName": {
+            "type": ["null", "string"]
+          },
+          "abbreviation": {
+            "type": ["null", "string"]
           }
         }
       },
