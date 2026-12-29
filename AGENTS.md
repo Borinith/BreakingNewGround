@@ -32,7 +32,7 @@ BreakingNewGround.ServiceDefaults/         Shared OpenTelemetry (AIOps) config
 - **Medicines** live in Azure SQL (`Medicine`, `MedicineBodyType`, `MedicineType`, `ExpirationDateIsClose` view).
 - **Images are the exception**: blobs (`ImageBytes.Original`/`Thumbnail`) are mirrored to a local SQLite copy (`DAL.SQLite` + `BackupApp`). `BackupApp` copies **Medicines** from Azure SQL into the SQLite medicines DB, and **Images (with tags + bytes)** into the SQLite images DB.
 - **ID types differ by domain**: Medicine IDs are `long` (Azure SQL). Image IDs are **GUIDs** (`[Route("api/image/{id:guid}")]`, `Id` defaults to `NEWSEQUENTIALID()`). Don't mix them up.
-- **Auth**: JWT Bearer (HS512 / `HmacSha512`). Access token → `localStorage['jwt']`; refresh token → `HttpOnly` cookie. `POST /api/account/register` throws `NotImplementedException` (logic commented out) — do not "fix" it unless asked. `AccountController.GetToken` uses `GetOrCreateAsync` with a **null** default value — pre-existing, don't repair.
+- **Auth**: JWT Bearer (HS512 / `HmacSha512`). Access token → `localStorage['jwt']`; refresh token → `HttpOnly` cookie. `POST /api/account/register` throws `NotImplementedException` (logic commented out) — do not "fix" it unless asked. `AccountController.GetToken` uses `GetOrCreateAsync` with a **default empty** `RefreshToken` — don't repair.
 
 ## How to build & validate
 
@@ -71,7 +71,7 @@ The SQLite DAL uses `DefaultConnectionSQLite` (`Medicines.sqlite`) and needs no 
 ## Known gotchas (don't "fix" without being asked)
 
 - `POST /api/account/register` → `NotImplementedException` (see `AccountController.Register`).
-- `AccountController.GetToken` returns a **null** default from `GetOrCreateAsync` — intended.
+- `AccountController.GetToken` returns a **default empty** `RefreshToken (Expires = DateTime.MinValue)` from `GetOrCreateAsync`. Unknown refresh tokens therefore always fail validation and return `Unauthorized()` — intended.
 - Image IDs are GUIDs; Medicine IDs are `long`.
 - `ImmutableResponseCacheAttribute` sets cache headers only on 2xx — 404/401 are never cached.
 - Committed binary DBs sit in `BreakingNewGround.Server.DAL.SQLite/` (`Medicines.sqlite`, `Meme database.sqlite`).
