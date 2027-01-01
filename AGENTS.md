@@ -4,12 +4,12 @@ Compact guide for AI agents working in this repo. Follow `CLAUDE.md` (behavioral
 
 ## What this repo is
 
-A **medicines/pharmacy inventory + photo library** app: .NET backend (ASP.NET Core 10) + Angular (v22) frontend. Two data domains — **Medicines** and a tagged **Image** library. Weather is a demo endpoint. **No CI exists** (`.github/workflows` is empty); you must build and verify every change yourself.
+A **medicines/pharmacy inventory + photo library** app: .NET backend (ASP.NET Core 11) + Angular (v22) frontend. Two data domains — **Medicines** and a tagged **Image** library. Weather is a demo endpoint. **No CI exists** (`.github/workflows` is empty); you must build and verify every change yourself.
 
 ## Stack & versions (verified)
 
-- **.NET SDK 10.0.402**, .NET 10, ASP.NET Core 10, EF Core 10, Entity Framework Core DynamicLINQ.
-- **Node v26.3.0, npm 12.2.0** for the client.
+- **.NET SDK 11.0.101**, .NET 11, ASP.NET Core 11, EF Core 11, Entity Framework Core DynamicLINQ.
+- **Node v26.12.1, npm 12.2.3** for the client.
 - **Databases**: Azure SQL (production source of truth) and SQLite (local dev + image backup).
 
 ## Project layout
